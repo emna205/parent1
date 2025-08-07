@@ -1,0 +1,10 @@
+<nav>
+  <a routerLink="/">Home</a> |
+  <a routerLink="/login">Login</a> |
+  <a routerLink="/register">Register</a>
+  <div class="back-arrow" (click)="goBack()">← Retourne</div>
+</nav>
+<hr />
+<main [@routeAnimations]="prepareRoute(outlet)">
+  <router-outlet #outlet="outlet"></router-outlet>
+</main>
