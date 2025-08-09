@@ -1,3 +1,13 @@
+<nav class="navbar" style="background-color: #1a237e; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 5px rgba(0, 0, 50, 0.2); margin-bottom: 30px;">
+<a class="btn-retour" [routerLink]="['/']" routerLinkActive="active">
+  <span>&#x2190;</span> Retourner
+</a>
+  <div style="display: flex; gap: 20px;">
+    <a style="color: #bbdefb; text-decoration: none; font-size: 16px; padding: 8px 15px; border-radius: 4px;" [routerLink]="['/']">Accueil</a>
+    <a style="color: #bbdefb; text-decoration: none; font-size: 16px; padding: 8px 15px; border-radius: 4px;" [routerLink]="['/account']">Mon Compte</a>
+    <button style="background-color: #d32f2f; color: #ffffff; border: none; padding: 8px 15px; border-radius: 6px; cursor: pointer; font-size: 14px;" (click)="logout()">Déconnexion</button>
+  </div>
+</nav>
 <div class="account-container">
   <h2>Mon compte</h2>
 
@@ -57,3 +67,19 @@
     </div>
   </div>
 </div>
+<style>
+a:first-child {
+  position: relative;
+}
+a:first-child:hover,
+a:first-child.active {
+  background-color: #ffffff;
+}
+a:first-child:hover span,
+a:first-child.active span {
+  color: #ffffff;
+}
+a:first-child {
+  transition: background-color 0.3s ease;
+}
+</style>

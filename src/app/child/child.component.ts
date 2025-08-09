@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { RouterLink, Router } from '@angular/router';
 import { ActivatedRoute } from '@angular/router';
 
 interface Child {
@@ -21,7 +21,7 @@ interface Child {
   selector: 'app-child',
   standalone: true,
   imports: [CommonModule, FormsModule, RouterLink],
-  templateUrl: './child.component.html', // Corrigé de './account.component.html'
+  templateUrl: './child.component.html',
   styleUrls: ['./child.component.css']
 })
 export class ChildComponent implements OnInit {
@@ -29,7 +29,7 @@ export class ChildComponent implements OnInit {
   showAddCertForm = false;
   newCertificate = { title: '', date: '' };
 
-  constructor(private route: ActivatedRoute) {}
+  constructor(private route: ActivatedRoute, private router: Router) {}
 
   ngOnInit() {
     const id = +this.route.snapshot.paramMap.get('id')!;
@@ -71,5 +71,18 @@ export class ChildComponent implements OnInit {
   cancelAddCert() {
     this.showAddCertForm = false;
     this.newCertificate = { title: '', date: '' };
+  }
+
+  reserveEvent() {
+    // Placeholder for reservation logic
+    alert(`Réservation confirmée pour ${this.child.firstName} ${this.child.lastName} pour l'événement.`);
+    this.child.history?.push({
+      date: new Date().toISOString().split('T')[0],
+      description: 'Réservation pour un événement'
+    });
+  }
+
+  logout() {
+    this.router.navigate(['/login']);
   }
 }
