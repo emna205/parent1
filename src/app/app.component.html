@@ -1,10 +1,19 @@
-<nav>
-  <a routerLink="/">Home</a> |
-  <a routerLink="/login">Login</a> |
-  <a routerLink="/register">Register</a>
-  <div class="back-arrow" (click)="goBack()">← Retourne</div>
-</nav>
-<hr />
-<main [@routeAnimations]="prepareRoute(outlet)">
-  <router-outlet #outlet="outlet"></router-outlet>
+<main>
+  <nav class="sidebar">
+    <button class="nav-button" (click)="navigateTo('/account')">Accueil</button>
+    <button class="nav-button" (click)="navigateTo('/account')">Profil Parent</button>
+    <button class="nav-button" (click)="showChildren = !showChildren">Enfants <span>{{ showChildren ? '▲' : '▼' }}</span></button>
+    <div class="nav-submenu" *ngIf="showChildren" [@slideInOut]>
+      <button *ngFor="let child of children" class="nav-subbutton" (click)="navigateTo('/child/' + child.id)">
+        {{ child.firstName }} {{ child.lastName }}
+      </button>
+    </div>
+    <button class="nav-button" (click)="navigateTo('/payments')">Paiements</button>
+    <button class="nav-button" (click)="navigateTo('/attendances')">Présences</button>
+    <button class="nav-button" (click)="navigateTo('/activities')">Activités</button>
+  </nav>
+
+  <main class="main-content" [@routeAnimations]="prepareRoute(outlet)">
+    <router-outlet #outlet="outlet"></router-outlet>
+  </main>
 </main>

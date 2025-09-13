@@ -1,1 +1,18 @@
-<p>history works!</p>
+<div class="history-container">
+  <h2>Historique des activités</h2>
+  <div class="card" *ngFor="let child of children">
+    <h3>{{ child.firstName }} {{ child.lastName }}</h3>
+    <h4>Activités précédentes</h4>
+    <ul>
+      <li *ngFor="let activity of child.activities" class="hist-item">
+        {{ activity.date }} - {{ activity.type }}: {{ activity.title }} (Participation: {{ activity.participated ? 'Oui' : 'Non' }})
+      </li>
+    </ul>
+    <h4>Certificats gagnés</h4>
+    <ul>
+      <li *ngFor="let cert of child.certificates" class="cert-item">
+        {{ cert.title }} - {{ cert.date }}
+      </li>
+    </ul>
+  </div>
+</div>

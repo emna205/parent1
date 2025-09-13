@@ -1,18 +1,16 @@
 import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-events',
+  standalone: true,
+  imports: [CommonModule],
   templateUrl: './events.component.html',
   styleUrls: ['./events.component.css']
 })
 export class EventsComponent {
   events = [
-    { id: 1, title: 'Compétition de lecture', date: '2025-08-15', spots: 20 },
-    { id: 2, title: 'Atelier artistique', date: '2025-08-20', spots: 15 }
+    { name: 'Événement 1', date: '2025-09-10' },
+    { name: 'Événement 2', date: '2025-09-20' }
   ];
-
-  reserveEvent(eventId: number) {
-    // Logique de réservation
-    console.log(`Réservation pour l'événement ID ${eventId}`);
-  }
 }

@@ -1,0 +1,16 @@
+<div class="activities-container">
+  <h2>Activités</h2>
+  <div class="card">
+    <h3>Événements</h3>
+    <ul>
+      <li *ngFor="let event of events">{{ event.name }} - {{ event.date }}</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Compétitions</h3>
+    <ul>
+      <li *ngFor="let competition of competitions">{{ competition.name }} - {{ competition.date }}</li>
+    </ul>
+  </div>
+  <button class="btn btn-reserve" (click)="reservePlace()">Réserver une place</button>
+</div>
